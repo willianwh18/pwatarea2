@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 5: Validación de Formulario</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+            font-size: 1em;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            background-color: #f8f9ff;
+        }
+        
+        input.error {
+            border-color: #e74c3c;
+            background-color: #ffebee;
+        }
+        
+        input.success {
+            border-color: #27ae60;
+            background-color: #f0fff4;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+            font-weight: bold;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .success-message {
+            color: #27ae60;
+            font-size: 0.85em;
+            margin-top: 5px;
+            display: none;
+            font-weight: bold;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .requisitos {
+            background-color: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            color: #333;
+        }
+        
+        .requisitos h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+        
+        .requisitos ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .requisitos li {
+            padding: 4px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .requisitos li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .botones {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+        
+        .btn-enviar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-enviar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .btn-enviar:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-limpiar {
+            background: #e0e0e0;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-limpiar:hover {
+            background: #d0d0d0;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-limpiar:active {
+            transform: translateY(-1px);
+        }
+        
+        .notificacion {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: bold;
+            text-align: center;
+        }
+        
+        .notificacion.success {
+            background: #d4edda;
+            border: 2px solid #27ae60;
+            color: #27ae60;
+            display: block;
+        }
+        
+        .notificacion.error {
+            background: #f8d7da;
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+            display: block;
+        }
+        
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f4ff;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+            color: #333;
+        }
+        
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info p {
+            line-height: 1.6;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #764ba2;
+        }
+        
+        .indicador-validacion {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2em;
+        }
+        
+        .form-group {
+            position: relative;
+        }
+        
+        input.success~.indicador-validacion {
+            color: #27ae60;
+        }
+        
+        input.error~.indicador-validacion {
+            color: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📋 Validación de Formulario</h1>
+        <p class="subtitle">Completa el formulario correctamente</p>
+
+        <div class="requisitos">
+            <h4>Requisitos de validación:</h4>
+            <ul>
+                <li>Nombre: Mínimo 3 caracteres</li>
+                <li>Email: Formato válido (ejemplo@correo.com)</li>
+                <li>Contraseña: Mínimo 6 caracteres</li>
+            </ul>
+        </div>
+
+        <div id="notificacion" class="notificacion"></div>
+
+        <form id="formulario" onsubmit="validarFormulario(event)">
+            <!-- Campo de Nombre -->
+            <div class="form-group">
+                <label for="nombre">👤 Nombre:</label>
+                <input type="text" id="nombre" placeholder="Ingresa tu nombre completo" oninput="validarNombre()" onblur="validarNombre()">
+                <div class="error-message" id="error-nombre">El nombre debe tener al menos 3 caracteres</div>
+                <div class="success-message" id="success-nombre">✓ Nombre válido</div>
+            </div>
+
+            <!-- Campo de Email -->
+            <div class="form-group">
+                <label for="email">📧 Correo Electrónico:</label>
+                <input type="email" id="email" placeholder="ejemplo@correo.com" oninput="validarEmail()" onblur="validarEmail()">
+                <div class="error-message" id="error-email">Ingresa un correo electrónico válido</div>
+                <div class="success-message" id="success-email">✓ Email válido</div>
+            </div>
+
+            <!-- Campo de Contraseña -->
+            <div class="form-group">
+                <label for="contraseña">🔐 Contraseña:</label>
+                <input type="password" id="contraseña" placeholder="Mínimo 6 caracteres" oninput="validarContraseña()" onblur="validarContraseña()">
+                <div class="error-message" id="error-contraseña">La contraseña debe tener al menos 6 caracteres</div>
+                <div class="success-message" id="success-contraseña">✓ Contraseña válida</div>
+            </div>
+
+            <!-- Botones -->
+            <div class="botones">
+                <button type="submit" class="btn-enviar">Enviar Formulario</button>
+                <button type="reset" class="btn-limpiar" onclick="limpiarFormulario()">Limpiar</button>
+            </div>
+        </form>
+
+        <div class="info">
+            <h3>📝 Instrucciones:</h3>
+            <p>✓ Completa todos los campos del formulario</p>
+            <p>✓ El nombre debe tener mínimo 3 caracteres</p>
+            <p>✓ El email debe tener un formato válido</p>
+            <p>✓ La contraseña debe tener mínimo 6 caracteres</p>
+            <p>✓ Los campos cambiarán de color al validarlos correctamente</p>
+            <p>✓ Haz clic en "Enviar Formulario" cuando todo esté correcto</p>
+        </div>
+
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
+
+    <script>
+        // Función para validar el nombre
+        function validarNombre() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const input = document.getElementById('nombre');
+            const errorMsg = document.getElementById('error-nombre');
+            const successMsg = document.getElementById('success-nombre');
+
+            if (nombre.length === 0) {
+                input.classList.remove('success', 'error');
+                errorMsg.classList.remove('show');
+                successMsg.classList.remove('show');
+                return false;
+            }
+
+            if (nombre.length < 3) {
+                input.classList.remove('success');
+                input.classList.add('error');
+                errorMsg.classList.add('show');
+                successMsg.classList.remove('show');
+                return false;
+            }
+
+            input.classList.remove('error');
+            input.classList.add('success');
+            errorMsg.classList.remove('show');
+            successMsg.classList.add('show');
+            return true;
+        }
+
+        // Función para validar el email
+        function validarEmail() {
+            const email = document.getElementById('email').value.trim();
+            const input = document.getElementById('email');
+            const errorMsg = document.getElementById('error-email');
+            const successMsg = document.getElementById('success-email');
+
+            // Expresión regular para validar email
+            const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email.length === 0) {
+                input.classList.remove('success', 'error');
+                errorMsg.classList.remove('show');
+                successMsg.classList.remove('show');
+                return false;
+            }
+
+            if (!regexEmail.test(email)) {
+                input.classList.remove('success');
+                input.classList.add('error');
+                errorMsg.classList.add('show');
+                successMsg.classList.remove('show');
+                return false;
+            }
+
+            input.classList.remove('error');
+            input.classList.add('success');
+            errorMsg.classList.remove('show');
+            successMsg.classList.add('show');
+            return true;
+        }
+
+        // Función para validar la contraseña
+        function validarContraseña() {
+            const contraseña = document.getElementById('contraseña').value;
+            const input = document.getElementById('contraseña');
+            const errorMsg = document.getElementById('error-contraseña');
+            const successMsg = document.getElementById('success-contraseña');
+
+            if (contraseña.length === 0) {
+                input.classList.remove('success', 'error');
+                errorMsg.classList.remove('show');
+                successMsg.classList.remove('show');
+                return false;
+            }
+
+            if (contraseña.length < 6) {
+                input.classList.remove('success');
+                input.classList.add('error');
+                errorMsg.classList.add('show');
+                successMsg.classList.remove('show');
+                return false;
+            }
+
+            input.classList.remove('error');
+            input.classList.add('success');
+            errorMsg.classList.remove('show');
+            successMsg.classList.add('show');
+            return true;
+        }
+
+        // Función para validar el formulario completo
+        function validarFormulario(event) {
+            event.preventDefault();
+
+            const isNombreValido = validarNombre();
+            const isEmailValido = validarEmail();
+            const isContraseñaValida = validarContraseña();
+
+            const notificacion = document.getElementById('notificacion');
+
+            if (isNombreValido && isEmailValido && isContraseñaValida) {
+                notificacion.textContent = '✓ ¡Formulario enviado correctamente!';
+                notificacion.classList.remove('error');
+                notificacion.classList.add('success');
+
+                // Mostrar los datos enviados
+                const nombre = document.getElementById('nombre').value;
+                const email = document.getElementById('email').value;
+
+                console.log('Datos del formulario:');
+                console.log('Nombre:', nombre);
+                console.log('Email:', email);
+
+                // Limpiar después de 2 segundos
+                setTimeout(() => {
+                    limpiarFormulario();
+                    notificacion.classList.remove('success');
+                }, 2000);
+            } else {
+                notificacion.textContent = '✗ Por favor, completa todos los campos correctamente';
+                notificacion.classList.remove('success');
+                notificacion.classList.add('error');
+            }
+        }
+
+        // Función para limpiar el formulario
+        function limpiarFormulario() {
+            document.getElementById('formulario').reset();
+
+            // Limpiar los estilos de validación
+            const inputs = ['nombre', 'email', 'contraseña'];
+            inputs.forEach(id => {
+                const input = document.getElementById(id);
+                input.classList.remove('success', 'error');
+                document.getElementById(`error-${id}`).classList.remove('show');
+                document.getElementById(`success-${id}`).classList.remove('show');
+            });
+
+            document.getElementById('notificacion').classList.remove('success', 'error');
+        }
+    </script>
+</body>
+
+</html>

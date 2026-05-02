@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 10: Juego de Preguntas y Respuestas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 700px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .barra-progreso {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .barra-progreso-llena {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        
+        .numero-pregunta {
+            text-align: center;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+        
+        .juego {
+            display: block;
+        }
+        
+        .juego.oculto {
+            display: none;
+        }
+        
+        .pregunta-container {
+            margin-bottom: 30px;
+        }
+        
+        .pregunta {
+            color: #333;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin-bottom: 25px;
+            line-height: 1.4;
+        }
+        
+        .opciones {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .opcion {
+            padding: 15px 20px;
+            background: #f0f4ff;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.05em;
+            color: #333;
+            user-select: none;
+        }
+        
+        .opcion:hover:not(.respondida) {
+            background: #e0e8ff;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+        
+        .opcion input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+        
+        .opcion.correcta {
+            background: #d4edda;
+            border-color: #27ae60;
+        }
+        
+        .opcion.incorrecta {
+            background: #f8d7da;
+            border-color: #e74c3c;
+        }
+        
+        .opcion.respondida {
+            cursor: default;
+        }
+        
+        .botones {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-siguiente {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-width: 150px;
+        }
+        
+        .btn-siguiente:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-siguiente:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .resultado-final {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: white;
+        }
+        
+        .resultado-final.mostrar {
+            display: block;
+        }
+        
+        .puntuacion-grande {
+            font-size: 4em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        
+        .mensaje-resultado {
+            font-size: 1.5em;
+            color: #333;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        
+        .detalle-resultado {
+            color: #666;
+            font-size: 1.1em;
+            margin: 15px 0;
+            line-height: 1.8;
+        }
+        
+        .btn-reiniciar {
+            background: #27ae60;
+            color: white;
+            margin-top: 30px;
+            min-width: 150px;
+        }
+        
+        .btn-reiniciar:hover {
+            background: #229954;
+            transform: translateY(-3px);
+        }
+        
+        .informacion-inicial {
+            background: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .informacion-inicial h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        .informacion-inicial p {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .btn-comenzar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+        
+        .btn-comenzar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #764ba2;
+        }
+        
+        .emoji-resultado {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎯 Juego de Preguntas y Respuestas</h1>
+        <p class="subtitle">¡Demuestra tus conocimientos!</p>
+
+        <!-- Pantalla inicial -->
+        <div id="pantallainicial" class="informacion-inicial">
+            <h2>Bienvenido al Juego</h2>
+            <p>Este juego contiene 5 preguntas sobre diversos temas.</p>
+            <p>Selecciona la respuesta correcta para cada pregunta.</p>
+            <p>Al final, verás tu puntuación total.</p>
+            <button class="btn-comenzar" onclick="comenzarJuego()">Comenzar Juego</button>
+        </div>
+
+        <!-- Juego -->
+        <div id="juego" class="juego oculto">
+            <div class="barra-progreso">
+                <div class="barra-progreso-llena" id="barraProgreso"></div>
+            </div>
+
+            <div class="numero-pregunta" id="numeroPregunta"></div>
+
+            <div class="pregunta-container">
+                <div class="pregunta" id="pregunta"></div>
+                <div class="opciones" id="opciones"></div>
+            </div>
+
+            <div class="botones">
+                <button class="btn-siguiente" id="btnSiguiente" onclick="siguientePregunta()" disabled>
+                    Siguiente Pregunta
+                </button>
+            </div>
+        </div>
+
+        <!-- Resultado final -->
+        <div id="resultadoFinal" class="resultado-final">
+            <div class="emoji-resultado" id="emojiResultado">🎉</div>
+            <div class="mensaje-resultado" id="mensajeResultado"></div>
+            <div class="puntuacion-grande" id="puntuacion"></div>
+            <div class="detalle-resultado" id="detalleResultado"></div>
+            <button class="btn-reiniciar" onclick="reiniciarJuego()">Jugar de Nuevo</button>
+        </div>
+
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
+
+    <script>
+        // Base de preguntas
+        const preguntas = [{
+            pregunta: "¿Cuál es la capital de Francia?",
+            opciones: [{
+                texto: "Londres",
+                correcta: false
+            }, {
+                texto: "París",
+                correcta: true
+            }, {
+                texto: "Berlín",
+                correcta: false
+            }, {
+                texto: "Madrid",
+                correcta: false
+            }]
+        }, {
+            pregunta: "¿Cuántos continentes hay en el mundo?",
+            opciones: [{
+                texto: "5",
+                correcta: false
+            }, {
+                texto: "6",
+                correcta: false
+            }, {
+                texto: "7",
+                correcta: true
+            }, {
+                texto: "8",
+                correcta: false
+            }]
+        }, {
+            pregunta: "¿En qué año llegó el hombre a la Luna?",
+            opciones: [{
+                texto: "1965",
+                correcta: false
+            }, {
+                texto: "1969",
+                correcta: true
+            }, {
+                texto: "1972",
+                correcta: false
+            }, {
+                texto: "1975",
+                correcta: false
+            }]
+        }, {
+            pregunta: "¿Cuál es el planeta más grande del sistema solar?",
+            opciones: [{
+                texto: "Saturno",
+                correcta: false
+            }, {
+                texto: "Neptuno",
+                correcta: false
+            }, {
+                texto: "Júpiter",
+                correcta: true
+            }, {
+                texto: "Urano",
+                correcta: false
+            }]
+        }, {
+            pregunta: "¿Cuál es el océano más grande del mundo?",
+            opciones: [{
+                texto: "Océano Atlántico",
+                correcta: false
+            }, {
+                texto: "Océano Pacífico",
+                correcta: true
+            }, {
+                texto: "Océano Índico",
+                correcta: false
+            }, {
+                texto: "Océano Ártico",
+                correcta: false
+            }]
+        }];
+
+        let preguntaActual = 0;
+        let puntuacion = 0;
+        let respuestas = [];
+        let juegoEnMarcha = false;
+
+        // Comenzar el juego
+        function comenzarJuego() {
+            document.getElementById('pantallainicial').style.display = 'none';
+            document.getElementById('juego').classList.remove('oculto');
+            juegoEnMarcha = true;
+            preguntaActual = 0;
+            puntuacion = 0;
+            respuestas = [];
+            mostrarPregunta();
+        }
+
+        // Mostrar pregunta actual
+        function mostrarPregunta() {
+            const pregunta = preguntas[preguntaActual];
+
+            // Actualizar barra de progreso
+            const porcentaje = ((preguntaActual + 1) / preguntas.length) * 100;
+            document.getElementById('barraProgreso').style.width = porcentaje + '%';
+
+            // Mostrar número de pregunta
+            document.getElementById('numeroPregunta').textContent =
+                `Pregunta ${preguntaActual + 1} de ${preguntas.length}`;
+
+            // Mostrar pregunta
+            document.getElementById('pregunta').textContent = pregunta.pregunta;
+
+            // Mostrar opciones
+            const opcionesHTML = pregunta.opciones.map((opcion, index) => `
+                <label class="opcion">
+                    <input 
+                        type="radio" 
+                        name="respuesta" 
+                        value="${index}"
+                        onchange="seleccionarOpcion(${index})"
+                    >
+                    ${opcion.texto}
+                </label>
+            `).join('');
+
+            document.getElementById('opciones').innerHTML = opcionesHTML;
+            document.getElementById('btnSiguiente').disabled = true;
+        }
+
+        // Seleccionar una opción
+        function seleccionarOpcion(index) {
+            const pregunta = preguntas[preguntaActual];
+            const esCorrecta = pregunta.opciones[index].correcta;
+
+            // Guardar respuesta
+            respuestas[preguntaActual] = esCorrecta;
+
+            if (esCorrecta) {
+                puntuacion++;
+            }
+
+            // Marcar opciones
+            const opciones = document.querySelectorAll('.opcion');
+            opciones.forEach((opcion, i) => {
+                opcion.classList.add('respondida');
+                if (i === index) {
+                    if (esCorrecta) {
+                        opcion.classList.add('correcta');
+                    } else {
+                        opcion.classList.add('incorrecta');
+                    }
+                } else if (pregunta.opciones[i].correcta) {
+                    opcion.classList.add('correcta');
+                }
+            });
+
+            // Habilitar botón siguiente
+            document.getElementById('btnSiguiente').disabled = false;
+        }
+
+        // Siguiente pregunta
+        function siguientePregunta() {
+            preguntaActual++;
+
+            if (preguntaActual < preguntas.length) {
+                mostrarPregunta();
+            } else {
+                finalizarJuego();
+            }
+        }
+
+        // Finalizar juego
+        function finalizarJuego() {
+            document.getElementById('juego').classList.add('oculto');
+            document.getElementById('resultadoFinal').classList.add('mostrar');
+
+            const porcentaje = (puntuacion / preguntas.length) * 100;
+            let mensaje, emoji;
+
+            if (porcentaje === 100) {
+                mensaje = "¡PERFECTO! ¡Eres un GENIO! 🧠";
+                emoji = "🏆";
+            } else if (porcentaje >= 80) {
+                mensaje = "¡EXCELENTE! ¡Muy buen desempeño! 😊";
+                emoji = "⭐";
+            } else if (porcentaje >= 60) {
+                mensaje = "¡BIEN! Necesitas estudiar un poco más 📚";
+                emoji = "👍";
+            } else if (porcentaje >= 40) {
+                mensaje = "Necesitas practicar más 💪";
+                emoji = "📖";
+            } else {
+                mensaje = "¡Animo! Vuelve a intentarlo 🚀";
+                emoji = "💭";
+            }
+
+            document.getElementById('emojiResultado').textContent = emoji;
+            document.getElementById('mensajeResultado').textContent = mensaje;
+            document.getElementById('puntuacion').textContent = `${puntuacion} de ${preguntas.length}`;
+            document.getElementById('detalleResultado').textContent =
+                `Obtuviste un ${Math.round(porcentaje)}% de aciertos`;
+        }
+
+        // Reiniciar juego
+        function reiniciarJuego() {
+            document.getElementById('resultadoFinal').classList.remove('mostrar');
+            document.getElementById('pantallainicial').style.display = 'block';
+            juegoEnMarcha = false;
+        }
+    </script>
+</body>
+
+</html>

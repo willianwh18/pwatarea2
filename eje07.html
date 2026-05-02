@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 7: Menú de Navegación Desplegable</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 1.8em;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+            margin: 0;
+        }
+        
+        .nav-item {
+            position: relative;
+        }
+        
+        .nav-link {
+            color: white;
+            padding: 20px 25px;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        /* Submenu */
+        
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 250px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 8px 8px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            list-style: none;
+            z-index: 200;
+        }
+        
+        .nav-item:hover .submenu {
+            max-height: 400px;
+        }
+        
+        .submenu-link {
+            color: #333;
+            padding: 12px 25px;
+            display: block;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .submenu-link:hover {
+            background: #f0f4ff;
+            border-left-color: #667eea;
+            padding-left: 30px;
+        }
+        
+        .arrow {
+            display: inline-block;
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-item:hover .arrow {
+            transform: rotate(180deg);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .hero {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .hero p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .content-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-section h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .content-section p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 1em;
+        }
+        
+        .info {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .info ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .info li {
+            padding: 8px 0;
+            color: #333;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .info li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        a.back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        a.back-link:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Barra de navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🎨 Web</a>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <span class="nav-link">
+                        Inicio <span class="arrow">▼</span>
+                    </span>
+                    <ul class="submenu">
+                        <li><a href="#home" class="submenu-link">Ir al inicio</a></li>
+                        <li><a href="#hero" class="submenu-link">Sección destacada</a></li>
+                        <li><a href="#info" class="submenu-link">Información</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <span class="nav-link">
+                        Servicios <span class="arrow">▼</span>
+                    </span>
+                    <ul class="submenu">
+                        <li><a href="#" class="submenu-link">Diseño Web</a></li>
+                        <li><a href="#" class="submenu-link">Desarrollo</a></li>
+                        <li><a href="#" class="submenu-link">Consultoría</a></li>
+                        <li><a href="#" class="submenu-link">Mantenimiento</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <span class="nav-link">
+                        Productos <span class="arrow">▼</span>
+                    </span>
+                    <ul class="submenu">
+                        <li><a href="#" class="submenu-link">Básico</a></li>
+                        <li><a href="#" class="submenu-link">Profesional</a></li>
+                        <li><a href="#" class="submenu-link">Empresarial</a></li>
+                        <li><a href="#" class="submenu-link">Personalizado</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <span class="nav-link">
+                        Recursos <span class="arrow">▼</span>
+                    </span>
+                    <ul class="submenu">
+                        <li><a href="#" class="submenu-link">Documentación</a></li>
+                        <li><a href="#" class="submenu-link">Tutoriales</a></li>
+                        <li><a href="#" class="submenu-link">Blog</a></li>
+                        <li><a href="#" class="submenu-link">Descargas</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <span class="nav-link">
+                        Contacto <span class="arrow">▼</span>
+                    </span>
+                    <ul class="submenu">
+                        <li><a href="#" class="submenu-link">Email</a></li>
+                        <li><a href="#" class="submenu-link">Teléfono</a></li>
+                        <li><a href="#" class="submenu-link">Formulario</a></li>
+                        <li><a href="#" class="submenu-link">Ubicación</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container">
+        <div id="home" class="hero">
+            <h1>📋 Menú de Navegación Desplegable</h1>
+            <p>Pasa el ratón sobre los elementos del menú superior para ver los submenús</p>
+        </div>
+
+        <div class="content-section">
+            <h2>🎯 Funcionalidad del Menú</h2>
+            <p>Este menú de navegación utiliza CSS y HTML para crear un efecto desplegable elegante. Los submenús aparecen automáticamente cuando pasas el ratón sobre los elementos principales del menú. Cada submenu contiene varios enlaces relacionados con
+                la categoría principal.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>✨ Características</h2>
+            <p>El menú incluye transiciones suaves, sombras, y efectos visuales modernos. Los elementos se animan de manera fluida cuando el usuario interactúa con ellos. El diseño es completamente responsivo y se adapta a diferentes tamaños de pantalla.</p>
+        </div>
+
+        <div class="info" id="info">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Pasa el ratón sobre cualquier elemento del menú superior</li>
+                <li>Verás que un submenu desplegable aparece automáticamente</li>
+                <li>El submenu desaparece cuando retiras el ratón</li>
+                <li>Cada elemento tiene sus propios submenús organizados</li>
+                <li>Los enlaces son completamente funcionales</li>
+            </ul>
+        </div>
+
+        <a href="index.html" class="back-link">← Volver al menú principal</a>
+    </div>
+
+    <script>
+        // El menú desplegable funciona principalmente con CSS
+        // Los estados de hover están definidos en el CSS
+        // Este JavaScript es opcional para agregar funcionalidad adicional
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Menú de navegación desplegable cargado');
+        });
+    </script>
+</body>
+
+</html>

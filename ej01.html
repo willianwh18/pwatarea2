@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1: Cambio de Estilo al Clic</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .elemento-cambio {
+            width: 200px;
+            height: 200px;
+            background-color: #3498db;
+            border-radius: 15px;
+            margin: 30px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            color: white;
+            font-weight: bold;
+            transition: background-color 0.5s ease, transform 0.3s ease;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+        }
+        
+        .elemento-cambio:hover {
+            transform: scale(1.05);
+        }
+        
+        .elemento-cambio.cambio-estilo {
+            background-color: #e74c3c;
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.4);
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        button:active {
+            transform: translateY(-1px);
+        }
+        
+        .botones-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-reset {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+        
+        .btn-reset:hover {
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.6);
+        }
+        
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f4ff;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+            text-align: left;
+            color: #333;
+        }
+        
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info p {
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎨 Cambio de Estilo al Clic</h1>
+        <p class="subtitle">Haz clic en el botón para cambiar el color</p>
+
+        <div class="elemento-cambio" id="elemento">
+            Haz clic en el botón
+        </div>
+
+        <div class="botones-container">
+            <button onclick="cambiarEstilo()">Cambiar Estilo</button>
+            <button class="btn-reset" onclick="restablecerEstilo()">Restablecer</button>
+        </div>
+
+        <div class="info">
+            <h3>📝 Instrucciones:</h3>
+            <p>✓ Haz clic en "Cambiar Estilo" para cambiar el color del cuadro</p>
+            <p>✓ Haz clic en "Restablecer" para volver al color original</p>
+            <p>✓ Observa la transición suave y el efecto visual</p>
+        </div>
+
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
+
+    <script>
+        // Obtener el elemento que cambiarará de estilo
+        const elemento = document.getElementById('elemento');
+
+        // Función para cambiar el estilo
+        function cambiarEstilo() {
+            elemento.classList.toggle('cambio-estilo');
+
+            // Cambiar el texto del elemento
+            if (elemento.classList.contains('cambio-estilo')) {
+                elemento.textContent = '¡Estilo Cambiado!';
+            } else {
+                elemento.textContent = 'Haz clic en el botón';
+            }
+        }
+
+        // Función para restablecer el estilo
+        function restablecerEstilo() {
+            elemento.classList.remove('cambio-estilo');
+            elemento.textContent = 'Haz clic en el botón';
+        }
+    </script>
+</body>
+
+</html>

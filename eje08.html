@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 8: Carrusel de Imágenes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .carrusel-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .carrusel-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 66.67%;
+            overflow: hidden;
+        }
+        
+        .carrusel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.7s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+        }
+        
+        .carrusel-slide.activo {
+            opacity: 1;
+            z-index: 1;
+        }
+        /* Controles */
+        
+        .carrusel-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        
+        .control-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+        
+        .control-dot.activo {
+            background: white;
+            transform: scale(1.2);
+        }
+        
+        .control-dot:hover {
+            background: rgba(255, 255, 255, 0.8);
+        }
+        /* Botones de navegación */
+        
+        .btn-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            font-size: 2em;
+            padding: 10px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            border-radius: 5px;
+            user-select: none;
+        }
+        
+        .btn-nav:hover {
+            background: rgba(0, 0, 0, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .btn-nav:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        
+        .btn-anterior {
+            left: 15px;
+        }
+        
+        .btn-siguiente {
+            right: 15px;
+        }
+        /* Contador */
+        
+        .contador {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            z-index: 10;
+            font-size: 0.9em;
+        }
+        /* Indicador de reproducción */
+        
+        .indicador-reproduccion {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            z-index: 10;
+            font-size: 0.9em;
+        }
+        
+        .botones-control {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .btn-control {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .btn-control:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-control:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-control.activo {
+            background: #27ae60;
+        }
+        
+        .info {
+            padding: 20px;
+            background-color: #f0f4ff;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+            color: #333;
+        }
+        
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .info li {
+            line-height: 1.6;
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .info li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎠 Carrusel de Imágenes</h1>
+        <p class="subtitle">Navega automáticamente o manualmente</p>
+
+        <div class="carrusel-container">
+            <div class="carrusel-wrapper">
+                <div class="indicador-reproduccion" id="indicadorReproduccion">
+                    ▶️ Automático
+                </div>
+
+                <div class="contador" id="contador">1 / 6</div>
+
+                <!-- Slides del carrusel -->
+                <div class="carrusel-slide activo" id="slide1" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    🌅
+                </div>
+                <div class="carrusel-slide" id="slide2" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    🌺
+                </div>
+                <div class="carrusel-slide" id="slide3" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    🌻
+                </div>
+                <div class="carrusel-slide" id="slide4" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                    🌊
+                </div>
+                <div class="carrusel-slide" id="slide5" style="background: linear-gradient(135deg, #ff9a56 0%, #ff6a88 100%);">
+                    🌙
+                </div>
+                <div class="carrusel-slide" id="slide6" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
+                    ⭐
+                </div>
+
+                <!-- Botones de navegación -->
+                <button class="btn-nav btn-anterior" onclick="irAnterior()">❮</button>
+                <button class="btn-nav btn-siguiente" onclick="irSiguiente()">❯</button>
+
+                <!-- Puntos indicadores -->
+                <div class="carrusel-controls">
+                    <span class="control-dot activo" onclick="irSlide(0)"></span>
+                    <span class="control-dot" onclick="irSlide(1)"></span>
+                    <span class="control-dot" onclick="irSlide(2)"></span>
+                    <span class="control-dot" onclick="irSlide(3)"></span>
+                    <span class="control-dot" onclick="irSlide(4)"></span>
+                    <span class="control-dot" onclick="irSlide(5)"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="botones-control">
+            <button class="btn-control activo" id="btnReproducir" onclick="toggleReproduccion()">
+                ⏸️ Pausar
+            </button>
+            <button class="btn-control" onclick="cambiarVelocidad()">
+                ⚡ Velocidad Normal
+            </button>
+        </div>
+
+        <div class="info">
+            <h3>📝 Características:</h3>
+            <ul>
+                <li>El carrusel cambia automáticamente cada 4 segundos</li>
+                <li>Usa los botones ❮ y ❯ para navegar manualmente</li>
+                <li>Haz clic en los puntos para ir a una imagen específica</li>
+                <li>Pausa/Reanuda la reproducción automática</li>
+                <li>Cambia la velocidad de transición</li>
+                <li>Contador que muestra la imagen actual</li>
+                <li>Transiciones suaves entre imágenes</li>
+            </ul>
+        </div>
+
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
+
+    <script>
+        let indiceActual = 0;
+        let totalSlides = 6;
+        let autoPlayInterval = null;
+        let velocidadTransicion = 4000; // 4 segundos
+        let autoPlayActivo = true;
+
+        // Función para mostrar un slide específico
+        function mostrarSlide(indice) {
+            indiceActual = (indice + totalSlides) % totalSlides;
+
+            // Ocultar todos los slides
+            const slides = document.querySelectorAll('.carrusel-slide');
+            slides.forEach(slide => slide.classList.remove('activo'));
+
+            // Mostrar el slide actual
+            document.getElementById(`slide${indiceActual + 1}`).classList.add('activo');
+
+            // Actualizar puntos indicadores
+            const dots = document.querySelectorAll('.control-dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('activo', index === indiceActual);
+            });
+
+            // Actualizar contador
+            document.getElementById('contador').textContent = `${indiceActual + 1} / ${totalSlides}`;
+        }
+
+        // Función para ir al siguiente slide
+        function irSiguiente() {
+            mostrarSlide(indiceActual + 1);
+            reiniciarAutoPlay();
+        }
+
+        // Función para ir al anterior slide
+        function irAnterior() {
+            mostrarSlide(indiceActual - 1);
+            reiniciarAutoPlay();
+        }
+
+        // Función para ir a un slide específico
+        function irSlide(indice) {
+            mostrarSlide(indice);
+            reiniciarAutoPlay();
+        }
+
+        // Función para iniciar el autoplay
+        function iniciarAutoPlay() {
+            if (autoPlayActivo) {
+                autoPlayInterval = setInterval(() => {
+                    indiceActual = (indiceActual + 1) % totalSlides;
+                    mostrarSlide(indiceActual);
+                }, velocidadTransicion);
+            }
+        }
+
+        // Función para reiniciar el autoplay
+        function reiniciarAutoPlay() {
+            clearInterval(autoPlayInterval);
+            iniciarAutoPlay();
+        }
+
+        // Función para pausar/reanudar
+        function toggleReproduccion() {
+            autoPlayActivo = !autoPlayActivo;
+            const btn = document.getElementById('btnReproducir');
+            const indicador = document.getElementById('indicadorReproduccion');
+
+            if (autoPlayActivo) {
+                btn.textContent = '⏸️ Pausar';
+                btn.classList.add('activo');
+                indicador.textContent = '▶️ Automático';
+                iniciarAutoPlay();
+            } else {
+                btn.textContent = '▶️ Reproducir';
+                btn.classList.remove('activo');
+                indicador.textContent = '⏸️ Pausado';
+                clearInterval(autoPlayInterval);
+            }
+        }
+
+        // Función para cambiar velocidad
+        function cambiarVelocidad() {
+            const velocidades = [2000, 4000, 6000]; // 2s, 4s, 6s
+            const indiceActualVelocidad = velocidades.indexOf(velocidadTransicion);
+            const nuevoIndice = (indiceActualVelocidad + 1) % velocidades.length;
+            velocidadTransicion = velocidades[nuevoIndice];
+
+            const textos = ['⚡ Velocidad Rápida', '⚡ Velocidad Normal', '⚡ Velocidad Lenta'];
+            document.querySelector('[onclick="cambiarVelocidad()"]').textContent = textos[nuevoIndice];
+
+            reiniciarAutoPlay();
+        }
+
+        // Inicializar
+        mostrarSlide(0);
+        iniciarAutoPlay();
+
+        // Pausa al pasar el ratón (opcional)
+        document.querySelector('.carrusel-container').addEventListener('mouseenter', () => {
+            if (autoPlayActivo) {
+                clearInterval(autoPlayInterval);
+            }
+        });
+
+        document.querySelector('.carrusel-container').addEventListener('mouseleave', () => {
+            if (autoPlayActivo) {
+                iniciarAutoPlay();
+            }
+        });
+    </script>
+</body>
+
+</html>

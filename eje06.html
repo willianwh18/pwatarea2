@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 6: Lista de Tareas Interactiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        #inputTarea {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        #inputTarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .btn-agregar {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .btn-agregar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-agregar:active {
+            transform: translateY(-1px);
+        }
+        
+        .estadisticas {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f0f4ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .estadistica {
+            flex: 1;
+        }
+        
+        .estadistica-numero {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .estadistica-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .lista-tareas {
+            list-style: none;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .lista-tareas::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .lista-tareas::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .lista-tareas::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 10px;
+        }
+        
+        .lista-tareas::-webkit-scrollbar-thumb:hover {
+            background: #764ba2;
+        }
+        
+        .tarea-item {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .tarea-item:last-child {
+            border-bottom: none;
+        }
+        
+        .tarea-item:hover {
+            background: #f9f9f9;
+        }
+        
+        .tarea-item.completada {
+            background: #f0fff4;
+            opacity: 0.7;
+        }
+        
+        .tarea-item.completada .tarea-texto {
+            text-decoration: line-through;
+            color: #999;
+        }
+        
+        .tarea-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            margin-right: 15px;
+            accent-color: #27ae60;
+        }
+        
+        .tarea-texto {
+            flex: 1;
+            font-size: 1em;
+            color: #333;
+        }
+        
+        .tarea-botones {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-eliminar {
+            padding: 6px 12px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-eliminar:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+        
+        .lista-vacia {
+            padding: 40px 20px;
+            text-align: center;
+            color: #999;
+            font-size: 1.1em;
+        }
+        
+        .btn-limpiar-todo {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: #f093fb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+        }
+        
+        .btn-limpiar-todo.visible {
+            display: block;
+        }
+        
+        .btn-limpiar-todo:hover {
+            background: #f5576c;
+            transform: translateY(-2px);
+        }
+        
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f4ff;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+            color: #333;
+        }
+        
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info p {
+            line-height: 1.6;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>✅ Lista de Tareas Interactiva</h1>
+        <p class="subtitle">Gestiona tus tareas diarias</p>
+
+        <div class="input-container">
+            <input type="text" id="inputTarea" placeholder="Ingresa una nueva tarea..." onkeypress="if(event.key === 'Enter') agregarTarea()">
+            <button class="btn-agregar" onclick="agregarTarea()">Agregar</button>
+        </div>
+
+        <div class="estadisticas">
+            <div class="estadistica">
+                <div class="estadistica-numero" id="totalTareas">0</div>
+                <div class="estadistica-label">Total</div>
+            </div>
+            <div class="estadistica">
+                <div class="estadistica-numero" id="tareasCompletadas">0</div>
+                <div class="estadistica-label">Completadas</div>
+            </div>
+            <div class="estadistica">
+                <div class="estadistica-numero" id="tareasPendientes">0</div>
+                <div class="estadistica-label">Pendientes</div>
+            </div>
+        </div>
+
+        <ul class="lista-tareas" id="listaTareas">
+            <li class="lista-vacia">No hay tareas. ¡Agrega una nueva!</li>
+        </ul>
+
+        <button class="btn-limpiar-todo" id="btnLimpiarTodo" onclick="limpiarCompletadas()">
+            Eliminar Completadas
+        </button>
+
+        <div class="info">
+            <h3>📝 Instrucciones:</h3>
+            <p>✓ Escribe una tarea y haz clic en "Agregar" o presiona Enter</p>
+            <p>✓ Marca la casilla para completar una tarea</p>
+            <p>✓ Haz clic en el botón "Eliminar" para borrar una tarea</p>
+            <p>✓ Usa "Eliminar Completadas" para limpiar tareas terminadas</p>
+        </div>
+
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
+
+    <script>
+        let tareas = [];
+
+        // Función para agregar una tarea
+        function agregarTarea() {
+            const inputTarea = document.getElementById('inputTarea');
+            const texto = inputTarea.value.trim();
+
+            if (texto === '') {
+                alert('Por favor, ingresa una tarea');
+                return;
+            }
+
+            // Crear objeto de tarea
+            const tarea = {
+                id: Date.now(),
+                texto: texto,
+                completada: false
+            };
+
+            tareas.push(tarea);
+            inputTarea.value = '';
+            inputTarea.focus();
+
+            renderizarTareas();
+        }
+
+        // Función para eliminar una tarea
+        function eliminarTarea(id) {
+            tareas = tareas.filter(tarea => tarea.id !== id);
+            renderizarTareas();
+        }
+
+        // Función para marcar una tarea como completada
+        function toggleTarea(id) {
+            tareas = tareas.map(tarea =>
+                tarea.id === id ? {...tarea,
+                    completada: !tarea.completada
+                } : tarea
+            );
+            renderizarTareas();
+        }
+
+        // Función para limpiar tareas completadas
+        function limpiarCompletadas() {
+            tareas = tareas.filter(tarea => !tarea.completada);
+            renderizarTareas();
+        }
+
+        // Función para renderizar la lista de tareas
+        function renderizarTareas() {
+            const listaTareas = document.getElementById('listaTareas');
+
+            if (tareas.length === 0) {
+                listaTareas.innerHTML = '<li class="lista-vacia">No hay tareas. ¡Agrega una nueva!</li>';
+                actualizarEstadisticas();
+                document.getElementById('btnLimpiarTodo').classList.remove('visible');
+                return;
+            }
+
+            listaTareas.innerHTML = tareas.map(tarea => `
+                <li class="tarea-item ${tarea.completada ? 'completada' : ''}">
+                    <input 
+                        type="checkbox" 
+                        class="tarea-checkbox"
+                        ${tarea.completada ? 'checked' : ''}
+                        onchange="toggleTarea(${tarea.id})"
+                    >
+                    <span class="tarea-texto">${escaparHTML(tarea.texto)}</span>
+                    <div class="tarea-botones">
+                        <button class="btn-eliminar" onclick="eliminarTarea(${tarea.id})">
+                            Eliminar
+                        </button>
+                    </div>
+                </li>
+            `).join('');
+
+            actualizarEstadisticas();
+
+            // Mostrar/ocultar botón limpiar
+            const hayCompletadas = tareas.some(t => t.completada);
+            document.getElementById('btnLimpiarTodo').classList.toggle('visible', hayCompletadas);
+        }
+
+        // Función para actualizar estadísticas
+        function actualizarEstadisticas() {
+            const total = tareas.length;
+            const completadas = tareas.filter(t => t.completada).length;
+            const pendientes = total - completadas;
+
+            document.getElementById('totalTareas').textContent = total;
+            document.getElementById('tareasCompletadas').textContent = completadas;
+            document.getElementById('tareasPendientes').textContent = pendientes;
+        }
+
+        // Función para escapar HTML y prevenir inyecciones
+        function escaparHTML(texto) {
+            const div = document.createElement('div');
+            div.textContent = texto;
+            return div.innerHTML;
+        }
+
+        // Inicializar
+        renderizarTareas();
+    </script>
+</body>
+
+</html>

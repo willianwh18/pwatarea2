@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 3: Cambio de Imagen al Pasar el Ratón</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .galeria-imagenes {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .imagen-item {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .imagen-wrapper {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+        
+        .imagen {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            opacity: 1;
+        }
+        
+        .imagen-hover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            color: white;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        .imagen-item:hover .imagen {
+            opacity: 0;
+            transform: scale(1.1);
+        }
+        
+        .imagen-item:hover .imagen-hover {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        .label {
+            padding: 10px;
+            background: #f0f4ff;
+            color: #333;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+        
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f4ff;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+            text-align: left;
+            color: #333;
+        }
+        
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info p {
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🖼️ Cambio de Imagen al Pasar el Ratón</h1>
+        <p class="subtitle">Pasa el ratón sobre las imágenes</p>
+
+        <div class="galeria-imagenes">
+            <!-- Imagen 1 -->
+            <div class="imagen-item">
+                <div class="imagen-wrapper" onmouseover="cambiarImagen(event, 1)" onmouseout="restablecerImagen(event, 1)">
+                    <div class="imagen" id="img1" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3em;">🌸</div>
+                    <div class="imagen-hover">Primavera</div>
+                </div>
+                <div class="label">Imagen 1</div>
+            </div>
+
+            <!-- Imagen 2 -->
+            <div class="imagen-item">
+                <div class="imagen-wrapper" onmouseover="cambiarImagen(event, 2)" onmouseout="restablecerImagen(event, 2)">
+                    <div class="imagen" id="img2" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3em;">☀️</div>
+                    <div class="imagen-hover">Verano</div>
+                </div>
+                <div class="label">Imagen 2</div>
+            </div>
+
+            <!-- Imagen 3 -->
+            <div class="imagen-item">
+                <div class="imagen-wrapper" onmouseover="cambiarImagen(event, 3)" onmouseout="restablecerImagen(event, 3)">
+                    <div class="imagen" id="img3" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3em;">🍂</div>
+                    <div class="imagen-hover">Otoño</div>
+                </div>
+                <div class="label">Imagen 3</div>
+            </div>
+
+            <!-- Imagen 4 -->
+            <div class="imagen-item">
+                <div class="imagen-wrapper" onmouseover="cambiarImagen(event, 4)" onmouseout="restablecerImagen(event, 4)">
+                    <div class="imagen" id="img4" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); display: flex; align-items: center; justify-content: center; color: white; font-size: 3em;">❄️</div>
+                    <div class="imagen-hover">Invierno</div>
+                </div>
+                <div class="label">Imagen 4</div>
+            </div>
+        </div>
+
+        <div class="info">
+            <h3>📝 Instrucciones:</h3>
+            <p>✓ Pasa el ratón sobre cualquier imagen</p>
+            <p>✓ Observa cómo la imagen se oculta con una transición suave</p>
+            <p>✓ Se mostrará un texto alternativo con efecto de transición</p>
+            <p>✓ Retira el ratón para volver a la imagen original</p>
+        </div>
+
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
+
+    <script>
+        // Almacenar los estilos originales de cada imagen
+        const imagenesOriginales = {
+            1: 'background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);',
+            2: 'background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);',
+            3: 'background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);',
+            4: 'background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);'
+        };
+
+        function cambiarImagen(event, numero) {
+            const img = document.getElementById('img' + numero);
+            img.style.opacity = '0';
+            img.style.transform = 'scale(1.1)';
+        }
+
+        function restablecerImagen(event, numero) {
+            const img = document.getElementById('img' + numero);
+            img.style.opacity = '1';
+            img.style.transform = 'scale(1)';
+        }
+    </script>
+</body>
+
+</html>

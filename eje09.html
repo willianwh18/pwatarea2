@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 9: Temporizador de Cuenta Regresiva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .display-temporizador {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 50px;
+            margin: 30px 0;
+            color: white;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+        }
+        
+        .tiempo-display {
+            font-size: 4em;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            line-height: 1.2;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .unidades {
+            font-size: 1.2em;
+            margin-top: 15px;
+            opacity: 0.9;
+        }
+        
+        .mensaje-final {
+            font-size: 1.5em;
+            margin-top: 20px;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        .configuracion {
+            background: #f0f4ff;
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        
+        .input-group label {
+            font-weight: bold;
+            color: #333;
+            min-width: 80px;
+        }
+        
+        .input-group input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .botones-control {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-iniciar {
+            background: #27ae60;
+            color: white;
+            min-width: 120px;
+        }
+        
+        .btn-iniciar:hover:not(:disabled) {
+            background: #229954;
+            transform: translateY(-3px);
+        }
+        
+        .btn-iniciar:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .btn-pausar {
+            background: #f39c12;
+            color: white;
+            min-width: 120px;
+        }
+        
+        .btn-pausar:hover:not(:disabled) {
+            background: #e67e22;
+            transform: translateY(-3px);
+        }
+        
+        .btn-pausar:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .btn-reiniciar {
+            background: #e74c3c;
+            color: white;
+            min-width: 120px;
+        }
+        
+        .btn-reiniciar:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+        }
+        
+        .btn-reanudar {
+            background: #3498db;
+            color: white;
+            min-width: 120px;
+        }
+        
+        .btn-reanudar:hover {
+            background: #2980b9;
+            transform: translateY(-3px);
+        }
+        
+        .presets {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .preset-btn {
+            padding: 8px 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+        }
+        
+        .preset-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f4ff;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+            color: #333;
+            text-align: left;
+        }
+        
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .info li {
+            line-height: 1.6;
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .info li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #764ba2;
+        }
+        
+        .estado {
+            color: #666;
+            font-size: 0.95em;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>⏱️ Temporizador de Cuenta Regresiva</h1>
+        <p class="subtitle">Configura el tiempo y comienza</p>
+
+        <div class="display-temporizador">
+            <div class="tiempo-display" id="tiempoDisplay">00:00:00</div>
+            <div class="unidades">Horas : Minutos : Segundos</div>
+            <div class="mensaje-final" id="mensajeFinal"></div>
+        </div>
+
+        <div class="presets">
+            <button class="preset-btn" onclick="establecerTiempo(300)">5 min</button>
+            <button class="preset-btn" onclick="establecerTiempo(600)">10 min</button>
+            <button class="preset-btn" onclick="establecerTiempo(900)">15 min</button>
+            <button class="preset-btn" onclick="establecerTiempo(1800)">30 min</button>
+            <button class="preset-btn" onclick="establecerTiempo(3600)">1 hora</button>
+        </div>
+
+        <div class="configuracion">
+            <div class="input-group">
+                <label for="horas">Horas:</label>
+                <input type="number" id="horas" min="0" max="23" value="0">
+            </div>
+            <div class="input-group">
+                <label for="minutos">Minutos:</label>
+                <input type="number" id="minutos" min="0" max="59" value="1">
+            </div>
+            <div class="input-group">
+                <label for="segundos">Segundos:</label>
+                <input type="number" id="segundos" min="0" max="59" value="0">
+            </div>
+        </div>
+
+        <div class="botones-control">
+            <button class="btn-iniciar" id="btnIniciar" onclick="iniciarTemporizador()">Iniciar</button>
+            <button class="btn-pausar" id="btnPausar" onclick="pausarTemporizador()" disabled>Pausar</button>
+            <button class="btn-reanudar" id="btnReanudar" onclick="reanudartemporizador()" disabled style="display: none;">Reanudar</button>
+            <button class="btn-reiniciar" onclick="reiniciarTemporizador()">Reiniciar</button>
+        </div>
+
+        <div class="estado" id="estado">Listo para comenzar</div>
+
+        <div class="info">
+            <h3>📝 Instrucciones:</h3>
+            <ul>
+                <li>Configura la hora, minutos y segundos en los campos de entrada</li>
+                <li>O haz clic en uno de los botones predefinidos</li>
+                <li>Presiona "Iniciar" para comenzar la cuenta regresiva</li>
+                <li>Puedes pausar y reanudar en cualquier momento</li>
+                <li>Al llegar a cero, recibirás una notificación</li>
+                <li>Usa "Reiniciar" para volver a los valores originales</li>
+            </ul>
+        </div>
+
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
+
+    <script>
+        let tiempoTotal = 60; // 1 minuto por defecto
+        let tiempoRestante = tiempoTotal;
+        let enEjecucion = false;
+        let pausado = false;
+        let intervalo = null;
+
+        const tiempoDisplay = document.getElementById('tiempoDisplay');
+        const mensajeFinal = document.getElementById('mensajeFinal');
+        const btnIniciar = document.getElementById('btnIniciar');
+        const btnPausar = document.getElementById('btnPausar');
+        const btnReanudar = document.getElementById('btnReanudar');
+        const estado = document.getElementById('estado');
+
+        // Actualizar display del tiempo
+        function actualizarDisplay() {
+            const horas = Math.floor(tiempoRestante / 3600);
+            const minutos = Math.floor((tiempoRestante % 3600) / 60);
+            const segundos = tiempoRestante % 60;
+
+            tiempoDisplay.textContent =
+                String(horas).padStart(2, '0') + ':' +
+                String(minutos).padStart(2, '0') + ':' +
+                String(segundos).padStart(2, '0');
+
+            // Cambiar color según el tiempo restante
+            if (tiempoRestante <= 10 && tiempoRestante > 0) {
+                tiempoDisplay.parentElement.style.background = 'linear-gradient(135deg, #f5576c 0%, #f093fb 100%)';
+            } else if (tiempoRestante === 0) {
+                tiempoDisplay.parentElement.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            } else {
+                tiempoDisplay.parentElement.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+            }
+        }
+
+        // Iniciar temporizador
+        function iniciarTemporizador() {
+            if (enEjecucion) return;
+
+            const horas = parseInt(document.getElementById('horas').value) || 0;
+            const minutos = parseInt(document.getElementById('minutos').value) || 0;
+            const segundos = parseInt(document.getElementById('segundos').value) || 0;
+
+            tiempoTotal = horas * 3600 + minutos * 60 + segundos;
+
+            if (tiempoTotal <= 0) {
+                alert('Por favor ingresa un tiempo mayor a 0');
+                return;
+            }
+
+            tiempoRestante = tiempoTotal;
+            enEjecucion = true;
+            pausado = false;
+
+            btnIniciar.disabled = true;
+            btnPausar.disabled = false;
+            btnReanudar.style.display = 'none';
+            estado.textContent = 'Temporizador en ejecución...';
+
+            actualizarDisplay();
+
+            intervalo = setInterval(() => {
+                if (tiempoRestante > 0) {
+                    tiempoRestante--;
+                    actualizarDisplay();
+                } else {
+                    finalizarTemporizador();
+                }
+            }, 1000);
+        }
+
+        // Pausar temporizador
+        function pausarTemporizador() {
+            if (!enEjecucion || pausado) return;
+
+            pausado = true;
+            clearInterval(intervalo);
+
+            btnPausar.disabled = true;
+            btnReanudar.style.display = 'inline-block';
+            btnReanudar.disabled = false;
+            estado.textContent = 'Temporizador pausado';
+        }
+
+        // Reanudar temporizador
+        function reanudartemporizador() {
+            if (!pausado) return;
+
+            pausado = false;
+            btnPausar.disabled = false;
+            btnReanudar.disabled = true;
+            estado.textContent = 'Temporizador en ejecución...';
+
+            intervalo = setInterval(() => {
+                if (tiempoRestante > 0) {
+                    tiempoRestante--;
+                    actualizarDisplay();
+                } else {
+                    finalizarTemporizador();
+                }
+            }, 1000);
+        }
+
+        // Reiniciar temporizador
+        function reiniciarTemporizador() {
+            clearInterval(intervalo);
+            enEjecucion = false;
+            pausado = false;
+            tiempoRestante = tiempoTotal;
+
+            btnIniciar.disabled = false;
+            btnPausar.disabled = true;
+            btnReanudar.style.display = 'none';
+            mensajeFinal.textContent = '';
+            estado.textContent = 'Listo para comenzar';
+
+            actualizarDisplay();
+        }
+
+        // Finalizar temporizador
+        function finalizarTemporizador() {
+            clearInterval(intervalo);
+            enEjecucion = false;
+
+            btnIniciar.disabled = false;
+            btnPausar.disabled = true;
+            mensajeFinal.textContent = '¡TIEMPO FINALIZADO! ⏰';
+            estado.textContent = 'Cuenta regresiva completada';
+
+            // Reproducir sonido (simulado)
+            reproducirSonido();
+        }
+
+        // Establecer tiempo con los botones preestablecidos
+        function establecerTiempo(segundos) {
+            const horas = Math.floor(segundos / 3600);
+            const minutos = Math.floor((segundos % 3600) / 60);
+            const secs = segundos % 60;
+
+            document.getElementById('horas').value = horas;
+            document.getElementById('minutos').value = minutos;
+            document.getElementById('segundos').value = secs;
+        }
+
+        // Función para reproducir sonido
+        function reproducirSonido() {
+            // Crear oscilador de sonido simple
+            try {
+                const audioContext = new(window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+
+                oscillator.frequency.value = 1000;
+                oscillator.type = 'sine';
+
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                console.log('No se pudo reproducir sonido');
+            }
+        }
+
+        // Inicializar display
+        actualizarDisplay();
+    </script>
+</body>
+
+</html>

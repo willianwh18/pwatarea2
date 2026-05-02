@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 4: Reloj Analógico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .reloj-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .reloj {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            border: 8px solid #333;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.1), 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        /* Números del reloj */
+        
+        .numero {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .numero span {
+            display: inline-block;
+            padding: 10px;
+            position: absolute;
+        }
+        
+        .n1 {
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .n2 {
+            top: 30px;
+            right: 30px;
+        }
+        
+        .n3 {
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+        }
+        
+        .n4 {
+            bottom: 30px;
+            right: 30px;
+        }
+        
+        .n5 {
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .n6 {
+            bottom: 30px;
+            left: 30px;
+        }
+        
+        .n7 {
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+        }
+        
+        .n8 {
+            top: 30px;
+            left: 30px;
+        }
+        
+        .n9 {
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .n10 {
+            top: 30px;
+            right: 30px;
+        }
+        
+        .n11 {
+            top: 50%;
+            right: 10px;
+            transform: translateY(-50%);
+        }
+        
+        .n12 {
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        /* Centro del reloj */
+        
+        .centro {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 15px;
+            height: 15px;
+            background: #333;
+            border-radius: 50%;
+            z-index: 10;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+        }
+        /* Manecillas */
+        
+        .manecilla {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            background: #333;
+            border-radius: 10px;
+        }
+        
+        .hora {
+            width: 6px;
+            height: 80px;
+            margin-left: -3px;
+            background: #333;
+            z-index: 5;
+        }
+        
+        .minuto {
+            width: 4px;
+            height: 110px;
+            margin-left: -2px;
+            background: #667eea;
+            z-index: 6;
+        }
+        
+        .segundo {
+            width: 2px;
+            height: 120px;
+            margin-left: -1px;
+            background: #e74c3c;
+            z-index: 7;
+        }
+        
+        .hora-digital {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            margin-top: 30px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f4ff;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+            text-align: left;
+            color: #333;
+        }
+        
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info p {
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        
+        .leyenda {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .leyenda-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+        }
+        
+        .leyenda-item-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+        }
+        
+        .color-hora {
+            background: #333;
+        }
+        
+        .color-minuto {
+            background: #667eea;
+        }
+        
+        .color-segundo {
+            background: #e74c3c;
+        }
+        
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>⏰ Reloj Analógico</h1>
+        <p class="subtitle">Reloj en tiempo real</p>
+
+        <div class="reloj-container">
+            <div class="reloj">
+                <div class="numero">
+                    <span class="n12">12</span>
+                    <span class="n3">3</span>
+                    <span class="n6">6</span>
+                    <span class="n9">9</span>
+                </div>
+
+                <!-- Manecillas -->
+                <div class="manecilla hora" id="hora"></div>
+                <div class="manecilla minuto" id="minuto"></div>
+                <div class="manecilla segundo" id="segundo"></div>
+
+                <!-- Centro -->
+                <div class="centro"></div>
+            </div>
+        </div>
+
+        <div class="hora-digital">
+            <span id="hora-digital">00:00:00</span>
+        </div>
+
+        <div class="leyenda">
+            <div class="leyenda-item">
+                <div class="leyenda-item-color color-hora"></div>
+                <span>Horas</span>
+            </div>
+            <div class="leyenda-item">
+                <div class="leyenda-item-color color-minuto"></div>
+                <span>Minutos</span>
+            </div>
+            <div class="leyenda-item">
+                <div class="leyenda-item-color color-segundo"></div>
+                <span>Segundos</span>
+            </div>
+        </div>
+
+        <div class="info">
+            <h3>📝 Características:</h3>
+            <p>✓ Reloj analógico funcional con manecillas en tiempo real</p>
+            <p>✓ Manecilla de horas (negra) - más corta y gruesa</p>
+            <p>✓ Manecilla de minutos (azul) - mediana</p>
+            <p>✓ Manecilla de segundos (roja) - más larga y delgada</p>
+            <p>✓ Pantalla digital que muestra la hora actual</p>
+            <p>✓ Se actualiza automáticamente cada segundo</p>
+        </div>
+
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
+
+    <script>
+        function actualizarReloj() {
+            const ahora = new Date();
+
+            // Obtener horas, minutos y segundos
+            const horas = ahora.getHours() % 12;
+            const minutos = ahora.getMinutes();
+            const segundos = ahora.getSeconds();
+
+            // Calcular los ángulos de rotación
+            // Hora: 30 grados por hora (360 / 12) + movimiento por minutos
+            const anguloHora = (horas * 30) + (minutos * 0.5);
+
+            // Minuto: 6 grados por minuto (360 / 60)
+            const anguloMinuto = (minutos * 6) + (segundos * 0.1);
+
+            // Segundo: 6 grados por segundo (360 / 60)
+            const anguloSegundo = segundos * 6;
+
+            // Aplicar las rotaciones a las manecillas
+            document.getElementById('hora').style.transform = `rotate(${anguloHora}deg)`;
+            document.getElementById('minuto').style.transform = `rotate(${anguloMinuto}deg)`;
+            document.getElementById('segundo').style.transform = `rotate(${anguloSegundo}deg)`;
+
+            // Actualizar la hora digital
+            const horaFormato = String(ahora.getHours()).padStart(2, '0');
+            const minutoFormato = String(minutos).padStart(2, '0');
+            const segundoFormato = String(segundos).padStart(2, '0');
+
+            document.getElementById('hora-digital').textContent =
+                `${horaFormato}:${minutoFormato}:${segundoFormato}`;
+        }
+
+        // Actualizar el reloj inmediatamente
+        actualizarReloj();
+
+        // Actualizar cada segundo
+        setInterval(actualizarReloj, 1000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2: Calculadora Simple</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .calculator {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);
+        }
+        
+        .display {
+            background: #222;
+            color: #00ff00;
+            font-size: 2.5em;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: right;
+            margin-bottom: 20px;
+            min-height: 80px;
+            word-wrap: break-word;
+            word-break: break-all;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        button {
+            padding: 20px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(-1px);
+        }
+        
+        .numero {
+            background: #3498db;
+            color: white;
+        }
+        
+        .numero:hover {
+            background: #2980b9;
+        }
+        
+        .operador {
+            background: #f39c12;
+            color: white;
+        }
+        
+        .operador:hover {
+            background: #e67e22;
+        }
+        
+        .igual {
+            background: #27ae60;
+            color: white;
+            grid-column: span 2;
+        }
+        
+        .igual:hover {
+            background: #229954;
+        }
+        
+        .limpiar {
+            background: #e74c3c;
+            color: white;
+            grid-column: span 2;
+        }
+        
+        .limpiar:hover {
+            background: #c0392b;
+        }
+        
+        .info {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f4ff;
+            border-left: 5px solid #667eea;
+            border-radius: 8px;
+            color: #333;
+        }
+        
+        .info h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .info p {
+            line-height: 1.6;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #764ba2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🧮 Calculadora Simple</h1>
+        <p class="subtitle">Realiza cálculos básicos</p>
+
+        <div class="calculator">
+            <div class="display" id="display">0</div>
+            <div class="buttons">
+                <button class="limpiar" onclick="limpiar()">Limpiar</button>
+                <button class="operador" onclick="agregarOperador('/')">÷</button>
+                <button class="operador" onclick="agregarOperador('*')">×</button>
+
+                <button class="numero" onclick="agregarNumero('7')">7</button>
+                <button class="numero" onclick="agregarNumero('8')">8</button>
+                <button class="numero" onclick="agregarNumero('9')">9</button>
+                <button class="operador" onclick="agregarOperador('-')">−</button>
+
+                <button class="numero" onclick="agregarNumero('4')">4</button>
+                <button class="numero" onclick="agregarNumero('5')">5</button>
+                <button class="numero" onclick="agregarNumero('6')">6</button>
+                <button class="operador" onclick="agregarOperador('+')">+</button>
+
+                <button class="numero" onclick="agregarNumero('1')">1</button>
+                <button class="numero" onclick="agregarNumero('2')">2</button>
+                <button class="numero" onclick="agregarNumero('3')">3</button>
+                <button class="numero" onclick="agregarPunto()">.</button>
+
+                <button class="numero" onclick="agregarNumero('0')" style="grid-column: span 2;">0</button>
+                <button class="igual" onclick="calcular()">=</button>
+            </div>
+        </div>
+
+        <div class="info">
+            <h3>📝 Instrucciones:</h3>
+            <p>✓ Haz clic en los números para ingresarlos</p>
+            <p>✓ Utiliza los operadores: +, −, ×, ÷</p>
+            <p>✓ Haz clic en = para ver el resultado</p>
+            <p>✓ Usa Limpiar para comenzar nuevamente</p>
+        </div>
+
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
+
+    <script>
+        let displayValue = '0';
+        let previousValue = '';
+        let operador = '';
+        let operadorPresionado = false;
+
+        const display = document.getElementById('display');
+
+        // Función para agregar números
+        function agregarNumero(numero) {
+            if (operadorPresionado) {
+                displayValue = numero;
+                operadorPresionado = false;
+            } else {
+                displayValue = displayValue === '0' ? numero : displayValue + numero;
+            }
+            actualizarDisplay();
+        }
+
+        // Función para agregar operadores
+        function agregarOperador(op) {
+            if (operador !== '') {
+                calcular();
+            }
+            previousValue = displayValue;
+            operador = op;
+            operadorPresionado = true;
+        }
+
+        // Función para agregar punto decimal
+        function agregarPunto() {
+            if (!displayValue.includes('.')) {
+                displayValue += '.';
+                actualizarDisplay();
+            }
+        }
+
+        // Función para calcular el resultado
+        function calcular() {
+            if (operador === '' || operadorPresionado) return;
+
+            let resultado;
+            const prev = parseFloat(previousValue);
+            const actual = parseFloat(displayValue);
+
+            switch (operador) {
+                case '+':
+                    resultado = prev + actual;
+                    break;
+                case '-':
+                    resultado = prev - actual;
+                    break;
+                case '*':
+                    resultado = prev * actual;
+                    break;
+                case '/':
+                    if (actual === 0) {
+                        displayValue = 'Error: División por 0';
+                        actualizarDisplay();
+                        operador = '';
+                        return;
+                    }
+                    resultado = prev / actual;
+                    break;
+                default:
+                    return;
+            }
+
+            // Limitar decimales a 10 dígitos
+            displayValue = Math.round(resultado * 10000000000) / 10000000000;
+            displayValue = displayValue.toString();
+            operador = '';
+            operadorPresionado = true;
+            actualizarDisplay();
+        }
+
+        // Función para limpiar
+        function limpiar() {
+            displayValue = '0';
+            previousValue = '';
+            operador = '';
+            operadorPresionado = false;
+            actualizarDisplay();
+        }
+
+        // Función para actualizar el display
+        function actualizarDisplay() {
+            display.textContent = displayValue;
+        }
+
+        // Inicializar
+        actualizarDisplay();
+    </script>
+</body>
+
+</html>
